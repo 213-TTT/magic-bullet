@@ -5,8 +5,9 @@ import Layout from '../layouts/Layout.astro';
 <Layout>
   <!-- ============ HERO ============ -->
   <header class="hero">
-    <div class="hero-grid"></div>
-    <div class="bullet-streak"></div>
+    <div class="hero-grid" data-parallax="-5"></div>
+    <div class="hero-orb" data-parallax="22"></div>
+    <div class="bullet-streak" data-parallax="16"></div>
     <div class="wrap hero-inner">
       <div class="kicker reveal">Mass Communication · 1920s — 1930s</div>
       <h1 class="reveal" data-delay="1">魔<span class="accent">弹</span>论</h1>
@@ -182,6 +183,30 @@ import Layout from '../layouts/Layout.astro';
             <div class="legend">信息被个体差异、社会关系与选择性机制层层过滤，媒介只是影响因素之一。</div>
           </div>
         </div>
+
+        <!-- 射击演示器：点击发射，直观对比两种模型 -->
+        <div class="shooter reveal" id="shooter" data-mode="magic">
+          <div class="shooter-lane" id="shooterLane">
+            <div class="lane-box lane-source"><span>媒介</span><small>信息源</small></div>
+            <div class="lane-filters" id="laneFilters">
+              <span class="f-pill">选择性注意</span>
+              <span class="f-pill">意见领袖</span>
+              <span class="f-pill">群体规范</span>
+            </div>
+            <div class="lane-target" id="laneTarget">
+              <div class="ring r1"></div><div class="ring r2"></div><div class="ring r3"></div>
+              <div class="bull"></div>
+            </div>
+            <div class="lane-box lane-aud"><span>受众</span><small>靶子</small></div>
+            <div class="bullet" id="bullet"></div>
+          </div>
+          <div class="shooter-controls">
+            <button class="btn primary" id="fireBtn">发射子弹</button>
+            <button class="btn" id="resetBtn">重置</button>
+            <div class="effect-readout">效果强度 <b id="effectVal">—</b></div>
+          </div>
+          <div class="effect-note" id="effectNote">点击「发射子弹」观察信息如何到达受众；切换上方模型可改变结果。</div>
+        </div>
       </div>
     </div>
   </section>
@@ -262,15 +287,130 @@ import Layout from '../layouts/Layout.astro';
   </section>
 
   <script is:inline>
-    // 模型切换
+    const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+    /* ---- 模型切换 + 射击演示器 ---- */
     const tabs = document.querySelectorAll('.model-tabs button');
+    const shooter = document.getElementById('shooter');
+    const bullet = document.getElementById('bullet');
+    const target = document.getElementById('laneTarget');
+    const fireBtn = document.getElementById('fireBtn');
+    const resetBtn = document.getElementById('resetBtn');
+    const effectVal = document.getElementById('effectVal');
+    const effectNote = document.getElementById('effectNote');
+    let firing = false;
+
+    function modeOf(btn){ return btn.dataset.target === 'd-limited' ? 'limited' : 'magic'; }
+
     tabs.forEach(btn => {
       btn.addEventListener('click', () => {
         tabs.forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
         document.querySelectorAll('.diagram').forEach(d => d.classList.add('hidden'));
         document.getElementById(btn.dataset.target).classList.remove('hidden');
+        if (shooter) { shooter.dataset.mode = modeOf(btn); resetLane(); }
       });
     });
+
+    function resetLane(){
+      bullet.getAnimations().forEach(a => a.cancel());
+      bullet.classList.remove('fly');
+      bullet.style.left = '13%';
+      bullet.style.top = '50%';
+      bullet.style.transform = 'translate(-50%,-50%)';
+      bullet.style.opacity = '';
+      target.classList.remove('hit','shake');
+      document.querySelectorAll('.f-pill').forEach(p => p.classList.remove('blocked'));
+      effectVal.textContent = '—';
+      effectVal.style.color = '';
+      effectNote.textContent = '点击「发射子弹」观察信息如何到达受众；切换上方模型可改变结果。';
+    }
+    resetBtn.addEventListener('click', resetLane);
+
+    fireBtn.addEventListener('click', () => {
+      if (firing) return;
+      firing = true;
+      resetLane();
+      const mode = shooter.dataset.mode;
+      bullet.classList.add('fly');
+
+      const endLeft = mode === 'magic' ? '78%' : '46%';
+      const dur = mode === 'magic' ? 680 : 520;
+      const fly = bullet.animate(
+        [{ left: '13%' }, { left: endLeft }],
+        { duration: dur, easing: 'cubic-bezier(.35,0,.2,1)', fill: 'forwards' }
+      );
+      fly.onfinish = () => {
+        if (mode === 'magic') {
+          target.classList.add('hit','shake');
+          effectVal.textContent = '100%';
+          effectVal.style.color = '#e23b2e';
+          effectNote.textContent = '魔弹模型：子弹直线穿透，受众无差别命中，效果统一而直接。';
+          bullet.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 220, fill: 'forwards' });
+        } else {
+          const pills = document.querySelectorAll('.f-pill');
+          const blocked = pills[Math.floor(Math.random() * pills.length)];
+          blocked.classList.add('blocked');
+          bullet.animate(
+            [{ left: '46%', top: '50%', opacity: 1, transform: 'translate(-50%,-50%) rotate(0)' },
+             { left: '54%', top: '74%', opacity: 0, transform: 'translate(-50%,-50%) rotate(48deg)' }],
+            { duration: 460, easing: 'ease-in', fill: 'forwards' }
+          );
+          const power = Math.floor(Math.random() * 36) + 8;
+          effectVal.textContent = power + '%';
+          effectVal.style.color = '#e8a33d';
+          effectNote.textContent = '有限效果模型：信息被「' + blocked.textContent + '」拦截或弱化，到达受众的效果因人而异。';
+        }
+        firing = false;
+      };
+    });
+
+    /* ---- 首屏鼠标视差 ---- */
+    if (!reduceMotion && !coarsePointer) {
+      const hero = document.querySelector('.hero');
+      hero.addEventListener('mousemove', e => {
+        const r = hero.getBoundingClientRect();
+        const x = (e.clientX - r.left) / r.width - 0.5;
+        const y = (e.clientY - r.top) / r.height - 0.5;
+        hero.querySelectorAll('[data-parallax]').forEach(el => {
+          const f = parseFloat(el.dataset.parallax) || 10;
+          el.style.transform = 'translate(' + (x * f) + 'px,' + (y * f) + 'px)';
+        });
+      });
+      hero.addEventListener('mouseleave', () => {
+        hero.querySelectorAll('[data-parallax]').forEach(el => { el.style.transform = ''; });
+      });
+    }
+
+    /* ---- 核心观点卡片 3D 倾斜 ---- */
+    if (!reduceMotion && !coarsePointer) {
+      document.querySelectorAll('.tenet').forEach(card => {
+        card.addEventListener('mousemove', e => {
+          const r = card.getBoundingClientRect();
+          const x = (e.clientX - r.left) / r.width - 0.5;
+          const y = (e.clientY - r.top) / r.height - 0.5;
+          card.style.transform = 'perspective(700px) rotateX(' + (-y * 7) + 'deg) rotateY(' + (x * 7) + 'deg)';
+        });
+        card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+      });
+    }
+
+    /* ---- 导航 Scrollspy：高亮当前章节 ---- */
+    const navLinks = document.querySelectorAll('.nav .links a');
+    if (navLinks.length) {
+      const spy = new IntersectionObserver(entries => {
+        entries.forEach(en => {
+          if (en.isIntersecting) {
+            navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + en.target.id));
+          }
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      navLinks.forEach(a => {
+        const id = a.getAttribute('href').slice(1);
+        const s = document.getElementById(id);
+        if (s) spy.observe(s);
+      });
+    }
   </script>
 </Layout>

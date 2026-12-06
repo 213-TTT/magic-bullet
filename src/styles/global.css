@@ -308,3 +308,98 @@ footer a:hover { color: var(--ink); }
   * { animation: none !important; transition: none !important; }
   .reveal { opacity: 1; transform: none; }
 }
+
+/* ============ 射击演示器 ============ */
+.shooter { margin-top: 44px; }
+.shooter-lane {
+  position: relative; height: 210px; background: var(--bg-3);
+  border: 1px solid var(--line); border-radius: 6px; overflow: hidden;
+  background-image:
+    linear-gradient(var(--line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.lane-box {
+  position: absolute; top: 50%; transform: translateY(-50%);
+  background: var(--bg-2); border: 1px solid var(--line-strong);
+  padding: 14px 16px; text-align: center; min-width: 80px; z-index: 3;
+}
+.lane-box span { display: block; font-family: var(--font-display); font-weight: 900; font-size: 17px; }
+.lane-box small { font-family: var(--font-label); font-size: 10px; letter-spacing: .14em; color: var(--ink-faint); text-transform: uppercase; }
+.lane-source { left: 4%; }
+.lane-source span { color: var(--amber); }
+.lane-aud { right: 4%; }
+
+.lane-target {
+  position: absolute; left: 78%; top: 50%; transform: translate(-50%, -50%);
+  width: 92px; height: 92px; z-index: 2;
+}
+.lane-target .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px solid var(--line-strong); }
+.lane-target .r2 { inset: 16px; border-color: var(--amber); }
+.lane-target .r3 { inset: 32px; border-color: var(--red); }
+.lane-target .bull { position: absolute; inset: 41px; background: var(--red); border-radius: 50%; }
+.lane-target.hit { animation: hitFlash .55s ease; }
+.lane-target.shake { animation: shake .4s ease; }
+@keyframes hitFlash { 0%,100% { filter: none; } 50% { filter: brightness(1.9) drop-shadow(0 0 20px var(--red)); } }
+@keyframes shake {
+  0%,100% { transform: translate(-50%, -50%); }
+  25% { transform: translate(-55%, -50%); }
+  75% { transform: translate(-45%, -50%); }
+}
+
+.lane-filters {
+  position: absolute; left: 45%; top: 50%; transform: translate(-50%, -50%);
+  display: flex; flex-direction: column; gap: 7px; z-index: 4;
+  opacity: 0; pointer-events: none; transition: opacity .35s;
+}
+.shooter[data-mode="limited"] .lane-filters { opacity: 1; }
+.f-pill {
+  background: var(--bg-2); border: 1px solid var(--line-strong);
+  padding: 6px 12px; font-family: var(--font-label); font-size: 11px;
+  letter-spacing: .1em; color: var(--ink-dim); white-space: nowrap;
+  transition: all .25s;
+}
+.f-pill.blocked { background: var(--red); color: #fff; border-color: var(--red); transform: scale(1.18); box-shadow: 0 0 14px rgba(226,59,46,.6); }
+
+.bullet {
+  position: absolute; top: 50%; left: 13%; transform: translate(-50%, -50%);
+  width: 14px; height: 14px; border-radius: 50%; background: var(--ink);
+  box-shadow: 0 0 16px 4px rgba(226,59,46,.85), -20px 0 24px -4px rgba(232,163,61,.75);
+  z-index: 6; opacity: 0;
+}
+.bullet.fly { opacity: 1; }
+.bullet::after {
+  content: ""; position: absolute; right: 13px; top: 50%; transform: translateY(-50%);
+  width: 34px; height: 3px; background: linear-gradient(90deg, transparent, var(--amber), var(--red));
+}
+
+.shooter-controls { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; margin-top: 18px; }
+.effect-readout { margin-left: auto; font-family: var(--font-label); letter-spacing: .1em; color: var(--ink-dim); font-size: 14px; }
+.effect-readout b { font-size: 24px; color: var(--ink); margin-left: 8px; font-family: var(--font-display); }
+.effect-note { margin-top: 12px; color: var(--ink-dim); font-size: 15px; min-height: 26px; }
+
+@media (max-width: 640px) {
+  .shooter-lane { height: 170px; }
+  .lane-target { left: 74%; width: 68px; height: 68px; }
+  .lane-target .r2 { inset: 12px; } .lane-target .r3 { inset: 23px; } .lane-target .bull { inset: 29px; }
+  .lane-box { min-width: 58px; padding: 9px 10px; }
+  .lane-box span { font-size: 14px; }
+  .f-pill { font-size: 10px; padding: 5px 8px; }
+  .effect-readout { margin-left: 0; width: 100%; }
+}
+
+/* ============ 卡片 3D 倾斜 ============ */
+.tenet { transition: transform .2s ease, background .3s; transform-style: preserve-3d; will-change: transform; }
+
+/* ============ 导航 Scrollspy 高亮 ============ */
+.nav .links a.active { color: var(--red); }
+
+/* ============ 首屏视差装饰 ============ */
+.hero-orb {
+  position: absolute; right: 6%; top: 20%; width: 340px; height: 340px; border-radius: 50%;
+  border: 1px solid var(--line-strong); opacity: .55; pointer-events: none; z-index: 1;
+}
+.hero-orb::before, .hero-orb::after { content: ""; position: absolute; border-radius: 50%; }
+.hero-orb::before { inset: 32px; border: 1px solid var(--red); opacity: .55; }
+.hero-orb::after { inset: 74px; border: 1px solid var(--amber); opacity: .45; }
+@media (max-width: 860px) { .hero-orb { display: none; } }
