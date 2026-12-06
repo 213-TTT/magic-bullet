@@ -1,0 +1,276 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout>
+  <!-- ============ HERO ============ -->
+  <header class="hero">
+    <div class="hero-grid"></div>
+    <div class="bullet-streak"></div>
+    <div class="wrap hero-inner">
+      <div class="kicker reveal">Mass Communication · 1920s — 1930s</div>
+      <h1 class="reveal" data-delay="1">魔<span class="accent">弹</span>论</h1>
+      <div class="subtitle reveal" data-delay="1">皮下注射论 <em>Magic Bullet / Hypodermic Needle Theory</em></div>
+      <p class="desc reveal" data-delay="2">
+        20 世纪初大众传播研究的早期效果理论：媒介信息像出膛的子弹、又像注射器中的药剂，直接「射入」被动而同质的受众，产生即时、直接且整齐划一的强大效果。
+      </p>
+      <div class="hero-cta reveal" data-delay="3">
+        <a class="btn primary" href="#tenets">理解核心观点</a>
+        <a class="btn" href="#model">对比两种模型</a>
+      </div>
+
+      <div class="hero-band reveal" data-delay="3">
+        <div class="cell"><div class="num">1927</div><div class="lbl">Lasswell 宣传研究</div></div>
+        <div class="cell"><div class="num">1938</div><div class="lbl">火星人入侵广播</div></div>
+        <div class="cell"><div class="num">1944</div><div class="lbl">有限效果范式</div></div>
+        <div class="cell"><div class="num">100%</div><div class="lbl">靶子式受众想象</div></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ 一句话核心 ============ -->
+  <section class="oneliner">
+    <p class="reveal">媒介是<span class="mark">无所不能的子弹</span>，受众是<span class="mark">被动挨打的靶子</span>——信息一旦发出，效果立竿见影、整齐划一。</p>
+  </section>
+
+  <!-- ============ 核心观点 ============ -->
+  <section id="tenets">
+    <div class="wrap">
+      <div class="eyebrow reveal">Core Tenets</div>
+      <h2 class="section-title reveal">核心观点</h2>
+      <p class="lead reveal">魔弹论对传播过程做了极度简化的想象，可归纳为四个彼此支撑的判断。</p>
+
+      <div class="tenets">
+        <div class="tenet reveal">
+          <div class="idx">01</div>
+          <h3>媒介全能</h3>
+          <p>大众媒介拥有直接、强大且几乎不可抗拒的影响力，能够左右公众的认知、态度乃至行为。</p>
+        </div>
+        <div class="tenet reveal" data-delay="1">
+          <div class="idx">02</div>
+          <h3>受众被动</h3>
+          <p>受众是孤立、原子化、同质化的「靶子」，缺乏抵御和筛选信息的能力，只能被动接收。</p>
+        </div>
+        <div class="tenet reveal" data-delay="2">
+          <div class="idx">03</div>
+          <h3>效果直接统一</h3>
+          <p>信息像子弹击中、或像药液注入每个人，产生即时、一致的反应，不受个体差异影响。</p>
+        </div>
+        <div class="tenet reveal" data-delay="3">
+          <div class="idx">04</div>
+          <h3>刺激—反应</h3>
+          <p>传播被简化为「刺激 → 反应」的机械过程，忽略了社会关系、文化语境与心理中介。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 时代背景 ============ -->
+  <section id="context" style="background: var(--bg-2);">
+    <div class="wrap">
+      <div class="eyebrow reveal">Historical Context</div>
+      <h2 class="section-title reveal">为什么是那个年代？</h2>
+      <div class="context-grid">
+        <div class="text reveal">
+          <p>20 世纪初，<strong>报纸、广播、电影</strong>等大众媒介迅速崛起，第一次把同一条信息在同一时间送到千万人面前。一战中的<strong>国家宣传</strong>让世人亲眼看到媒介动员舆论、塑造敌我的能量。</p>
+          <p>工业化与城市化瓦解了传统社群，催生了<strong>「大众社会」</strong>——孤立的原子化个体彼此疏离，这正是魔弹论想象受众的社会土壤。</p>
+          <p>心理学上，<strong>行为主义「刺激—反应」</strong>模式与本能心理学盛行，进一步强化了「媒介刺激 → 直接反应」的简化模型。</p>
+        </div>
+        <div class="poster reveal" data-delay="1">
+          <div class="big">大众<br /><span>社会</span></div>
+          <div style="margin-top: 24px; color: var(--ink-dim); font-size: 15px; max-width: 280px;">
+            传统社群解体 → 原子化个体 → 一盘散沙的「大众」，成为媒介子弹可以任意穿透的靶子。
+          </div>
+          <div class="stamp">MASS SOCIETY · 1920s</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 时间线：关键研究 ============ -->
+  <section id="timeline">
+    <div class="wrap">
+      <div class="eyebrow reveal">Key Studies</div>
+      <h2 class="section-title reveal">支撑与动摇：关键研究</h2>
+      <p class="lead reveal">前三项研究常被当作魔弹论的经验佐证；第四项则敲响了它的丧钟。</p>
+
+      <div class="timeline">
+        <div class="tl-item reveal">
+          <div class="tl-year">1927</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="who">Harold Lasswell</div>
+            <h3>《世界大战中的宣传技巧》</h3>
+            <p>分析一战参战国的宣传策略，认为宣传是现代社会强大的控制工具，系统展示了媒介影响舆论的力量，为「媒介强效果」提供了早期框架。</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-delay="1">
+          <div class="tl-year">1929–32</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="who">Payne Fund Studies</div>
+            <h3>佩恩基金研究</h3>
+            <p>首次大规模系统研究电影对青少年的影响，结论倾向于「电影对儿童有强大且直接的影响」，常被引为魔弹论的经验佐证。</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-delay="2">
+          <div class="tl-year">1938</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content">
+            <div class="who">Orson Welles · Cantril</div>
+            <h3>《世界大战》广播恐慌</h3>
+            <p>改编的《火星人入侵》广播剧引发部分听众恐慌，事后研究（Cantril《火星人入侵》1940）被视为媒介强效果的经典案例——尽管后续分析显示恐慌被夸大，且受教育、收听情境等因素调节。</p>
+          </div>
+        </div>
+
+        <div class="tl-item reveal" data-delay="3">
+          <div class="tl-year">1940s</div>
+          <div class="tl-dot"></div>
+          <div class="tl-content" style="border-left: 3px solid var(--red);">
+            <div class="who">Lazarsfeld · Katz</div>
+            <h3>有限效果范式兴起</h3>
+            <p>《人民的选择》(1944)、《个人影响》提出「两级传播」与意见领袖，证明媒介效果受社会关系与个体差异中介，直接挑战魔弹论，推动效果研究转向「有限效果」。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 模型对比互动 ============ -->
+  <section id="model" style="background: var(--bg-2);">
+    <div class="wrap">
+      <div class="eyebrow reveal">The Model</div>
+      <h2 class="section-title reveal">两种模型，一摁切换</h2>
+      <p class="lead reveal">魔弹论如何被取代？点击对比「魔弹模型」与后来的「有限效果模型」。</p>
+
+      <div class="model reveal">
+        <div class="model-tabs" role="tablist">
+          <button class="active" data-target="d-magic">魔弹模型</button>
+          <button data-target="d-limited">有限效果模型</button>
+        </div>
+
+        <div class="model-stage">
+          <!-- 魔弹模型 -->
+          <div class="diagram" id="d-magic">
+            <div class="flow">
+              <div class="node source"><div class="t">媒介</div><div class="s">信息源</div></div>
+              <div class="arrow shoot">➤➤</div>
+              <div class="node audience"><div class="t">被动受众</div><div class="s">同质 · 无防御</div></div>
+              <div class="arrow shoot">➤</div>
+              <div class="node effect-red"><div class="t">直接统一效果</div><div class="s">即时 · 一致</div></div>
+            </div>
+            <div class="legend">信息像子弹直线穿透，受众无差别接收，效果整齐划一。</div>
+          </div>
+
+          <!-- 有限效果模型 -->
+          <div class="diagram hidden" id="d-limited">
+            <div class="flow">
+              <div class="node source"><div class="t">媒介</div><div class="s">信息源</div></div>
+              <div class="arrow">➤</div>
+              <div class="branch">
+                <div class="node"><div class="t">选择性注意</div><div class="s">Selective</div></div>
+                <div class="node"><div class="t">意见领袖</div><div class="s">两级传播</div></div>
+                <div class="node"><div class="t">群体规范</div><div class="s">Social</div></div>
+              </div>
+              <div class="arrow">➤</div>
+              <div class="node audience"><div class="t">差异化受众</div><div class="s">主动 · 异质</div></div>
+              <div class="arrow">➤</div>
+              <div class="node effect-red"><div class="t">有限效果</div><div class="s">因人而异</div></div>
+            </div>
+            <div class="legend">信息被个体差异、社会关系与选择性机制层层过滤，媒介只是影响因素之一。</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 批判与衰落 ============ -->
+  <section id="criticism">
+    <div class="wrap">
+      <div class="eyebrow reveal">Criticism</div>
+      <h2 class="section-title reveal">批判与衰落</h2>
+      <p class="lead reveal">二战后，随着实证传播研究的兴起，魔弹论的理论前提逐一被证伪。</p>
+
+      <div class="crit-grid">
+        <div class="crit-card reveal">
+          <div class="tag">Evidence</div>
+          <h3>缺乏系统经验证据</h3>
+          <p>多为思辨与个案推断，后续严谨的实证研究并未发现所谓「直接、统一」的媒介效果。</p>
+        </div>
+        <div class="crit-card reveal" data-delay="1">
+          <div class="tag">Audience</div>
+          <h3>受众并非被动</h3>
+          <p>受众具有选择性接触、选择性理解与选择性记忆，会主动筛选和诠释信息，而非全盘接收。</p>
+        </div>
+        <div class="crit-card reveal" data-delay="2">
+          <div class="tag">Society</div>
+          <h3>忽视社会关系</h3>
+          <p>两级传播、意见领袖、群体规范都在中介媒介效果（拉扎斯菲尔德、卡茨），个人不是孤立的靶子。</p>
+        </div>
+        <div class="crit-card reveal" data-delay="3">
+          <div class="tag">Simplification</div>
+          <h3>过度简化传播</h3>
+          <p>把复杂的传播过程压缩为「刺激—反应」，忽略了内容差异、文化语境与历史情境的作用。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 当代回响 ============ -->
+  <section id="today" style="background: var(--bg-2);">
+    <div class="wrap">
+      <div class="eyebrow reveal">Echoes Today</div>
+      <h2 class="section-title reveal">子弹退场，回声未止</h2>
+      <p class="lead reveal">魔弹论虽被取代，但「媒介是否具有强效果」的追问从未消失，而是以新的形态反复归来。</p>
+
+      <div class="today-list">
+        <div class="today-row reveal">
+          <div class="yr">1960s</div>
+          <div><h3>议程设置 Agenda-Setting</h3><p>麦库姆斯与肖提出：媒介未必能决定人们「怎么想」，却能有力地影响人们「想什么」——这是强效果命题的温和回潮。</p></div>
+        </div>
+        <div class="today-row reveal" data-delay="1">
+          <div class="yr">1970s</div>
+          <div><h3>沉默的螺旋 Spiral of Silence</h3><p>诺尔—诺依曼认为，媒介营造的意见气候会让感知到孤立的异议者保持沉默，进而形成意见趋同——带有鲜明的强效果色彩。</p></div>
+        </div>
+        <div class="today-row reveal" data-delay="2">
+          <div class="yr">1980s+</div>
+          <div><h3>涵化理论 Cultivation</h3><p>格伯纳指出，长期、重复的电视观看会「主流化」受众对社会现实的认知——效果不是即时的子弹，而是缓慢的浸润。</p></div>
+        </div>
+        <div class="today-row reveal" data-delay="3">
+          <div class="yr">算法时代</div>
+          <div><h3>过滤泡与情绪传染</h3><p>个性化推荐、信息茧房与社交媒体的情绪传染，使「媒介强效果」在新技术条件下被重新讨论——子弹或许只是换了形态。</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 参考文献 ============ -->
+  <section id="refs" class="refs">
+    <div class="wrap">
+      <div class="eyebrow reveal">References</div>
+      <h2 class="section-title reveal">延伸阅读</h2>
+      <ul class="ref-list">
+        <li class="reveal">Harold D. Lasswell, <i>Propaganda Technique in the World War</i> (1927)</li>
+        <li class="reveal">Hadley Cantril, <i>The Invasion from Mars</i> (1940)</li>
+        <li class="reveal">Paul F. Lazarsfeld, Bernard Berelson, Hazel Gaudet, <i>The People's Choice</i> (1944)</li>
+        <li class="reveal">Elihu Katz, Paul F. Lazarsfeld, <i>Personal Influence</i> (1955)</li>
+        <li class="reveal">E. M. 罗杰斯，《传播学史》；刘海龙，《大众传播理论：范式与流派》</li>
+      </ul>
+    </div>
+  </section>
+
+  <script is:inline>
+    // 模型切换
+    const tabs = document.querySelectorAll('.model-tabs button');
+    tabs.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabs.forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.querySelectorAll('.diagram').forEach(d => d.classList.add('hidden'));
+        document.getElementById(btn.dataset.target).classList.remove('hidden');
+      });
+    });
+  </script>
+</Layout>
